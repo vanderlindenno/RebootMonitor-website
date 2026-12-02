@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rebootmonitor.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://rebootmonitor.com/privacy.html</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://rebootmonitor.com/about.html</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://rebootmonitor.com/intune-shared-devices.html</loc>
@@ -50,18 +50,18 @@
   </url>
   <url><loc>https://rebootmonitor.com/how-often-restart-android-phone.html</loc><lastmod>2026-11-03</lastmod></url>
   <url><loc>https://rebootmonitor.com/android-multi-app-kiosk-intune.html</loc><lastmod>2026-11-03</lastmod></url>
-  <url><loc>https://rebootmonitor.com/ar/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/tr/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/pt/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/sv/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/id/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/de/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/es/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/fr/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/hi/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/nl/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/no/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/pl/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://rebootmonitor.com/zh/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://rebootmonitor.com/ar/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/tr/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/pt/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/sv/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/id/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/de/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/es/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/fr/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/hi/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/nl/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/no/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/pl/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://rebootmonitor.com/zh/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://rebootmonitor.com/intune-app-configuration.html</loc><lastmod>2026-11-05</lastmod></url>
 </urlset>
