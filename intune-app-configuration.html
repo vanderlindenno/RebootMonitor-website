@@ -49,7 +49,7 @@
       "mainEntityOfPage": "https://rebootmonitor.com/intune-app-configuration.html",
       "inLanguage": "en",
       "datePublished": "2026-11-03",
-      "dateModified": "2026-11-03",
+      "dateModified": "2026-12-11",
       "author": {
         "@id": "https://rebootmonitor.com/#organization"
       },
@@ -111,6 +111,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Use the contact form on the home page and tell us the name of your organization and roughly how many devices you manage. The price depends on the number of devices and is given on request. The key is one-time, has no end date and is checked offline in the app, so no data is sent anywhere. Paste it into the License key setting of the app configuration policy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my managed users see a “Rate this app” button?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. From version 1.30 the information screen has a “Rate this app” row that opens the Google Play page, but it is hidden automatically on managed apps. It disappears as soon as the app configuration policy contains at least one setting for RebootMonitor, for example the reminder days, and also when the app runs in a work profile. You do not need a license key or a separate setting. A fully managed device without any policy for RebootMonitor still shows the row, so add one setting to hide it. Nothing else changes: existing policies keep working as they are."
           }
         },
         {
@@ -268,6 +276,7 @@ a{color:var(--green)}
     <li><svg class="icon" aria-hidden="true"><use href="#i-routine"/></svg><span>The user's own choice stays saved and returns if you remove the policy. A change in Intune applies at once while the app is open, and otherwise the next time it is opened.</span></li>
     <li><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Without a valid license key, <em>Hide settings</em> and <em>Hide website button</em> do nothing: the buttons stay, and Settings says why. The reminder settings work either way.</span></li>
     <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>With a valid license key the information screen shows your organization's name in place of the donation link.</span></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>From version 1.30 the information screen has a &ldquo;Rate this app&rdquo; row that opens the app's Google Play page. On a managed app this row is hidden automatically. There is no setting for it and no license key is needed: it is gone as soon as the policy has at least one setting for RebootMonitor (for example <code>reminder_days</code>), and also when the app runs in a work profile. A fully managed device that has no policy for RebootMonitor at all cannot be told apart from a private phone and still shows the row, so add one setting to hide it.</span></li>
   </ul>
 
   <h3 style="margin:28px 0 8px">Set it up in Intune</h3>
@@ -326,6 +335,7 @@ a{color:var(--green)}
   <details><summary>Can I set the reboot reminder from Intune?</summary><p>Yes. From version 1.21 an app configuration policy can turn the reminder on or off and set it to 3, 7 or 14 days for every device. Users then see the value that applies, greyed out in Settings, under the note that their organization manages it. The settings are read on the device, so no extra permission or network connection is needed.</p></details>
   <details><summary>What does the license key do, and what stays free?</summary><p>The reminder settings and the whole app are free. A license key is only needed to hide the settings button and the website button with an app configuration policy. A valid key also shows your organization's name in the information screen, in place of the donation link. Without a valid key the two hide settings do nothing and the buttons stay visible.</p></details>
   <details><summary>How do I get a license key, and what does it cost?</summary><p>Use the contact form on the home page and tell us the name of your organization and roughly how many devices you manage. The price depends on the number of devices and is given on request. The key is one-time, has no end date and is checked offline in the app, so no data is sent anywhere. Paste it into the License key setting of the app configuration policy.</p></details>
+  <details><summary>Will my managed users see a &ldquo;Rate this app&rdquo; button?</summary><p>No. From version 1.30 the information screen has a &ldquo;Rate this app&rdquo; row that opens the Google Play page, but it is hidden automatically on managed apps. It disappears as soon as the app configuration policy contains at least one setting for RebootMonitor, for example the reminder days, and also when the app runs in a work profile. You do not need a license key or a separate setting. A fully managed device without any policy for RebootMonitor still shows the row, so add one setting to hide it. Nothing else changes: existing policies keep working as they are.</p></details>
   <details><summary>Can Intune allow notifications for RebootMonitor so users are not asked?</summary><p>Yes, on Android 13 and later. The simplest way is to add Post notifications under Permissions in the RebootMonitor app configuration policy and set it to Auto grant, which applies to this app only. Alternatively, set Default permission policy to Auto grant in a device restrictions profile, which applies to all apps in the work profile. Android then grants the notification permission the first time RebootMonitor asks for it, without a prompt. <a href="#notifications">See the steps.</a></p></details>
 </section>
 
