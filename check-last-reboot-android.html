@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>When Was My Android Last Restarted? Uptime + Reboot History</title>
-<meta name="description" content="Check when your Android last restarted and its uptime in seconds. Android forgets older restarts, so here is how to keep a full reboot history for free.">
+<title>Check Android Uptime &amp; Last Restart (Samsung, Xiaomi, Pixel)</title>
+<meta name="description" content="See when your Android last restarted. Up time missing on Samsung, Xiaomi, OnePlus, Oppo or Pixel? Here is what to do, plus how to keep a reboot history.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Nordic Appworks">
 <meta name="theme-color" content="#005824">
@@ -12,16 +12,16 @@
 
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RebootMonitor">
-<meta property="og:title" content="When Was My Android Last Restarted? Uptime + Reboot History">
-<meta property="og:description" content="Check when your Android last restarted and its uptime in seconds. Android forgets older restarts, so here is how to keep a full reboot history for free.">
+<meta property="og:title" content="Check Android Uptime &amp; Last Restart (Samsung, Xiaomi, Pixel)">
+<meta property="og:description" content="See when your Android last restarted. Up time missing on Samsung, Xiaomi, OnePlus, Oppo or Pixel? Here is what to do, plus how to keep a reboot history.">
 <meta property="og:url" content="https://rebootmonitor.com/check-last-reboot-android.html">
 <meta property="og:image" content="https://rebootmonitor.com/og/check-last-reboot-android.jpg">
 <meta property="og:image:alt" content="RebootMonitor – track uptime, reboot history and device stability">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-10-09">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="When Was My Android Last Restarted? Uptime + Reboot History">
-<meta name="twitter:description" content="Check when your Android last restarted and its uptime in seconds. Android forgets older restarts, so here is how to keep a full reboot history for free.">
+<meta name="twitter:title" content="Check Android Uptime &amp; Last Restart (Samsung, Xiaomi, Pixel)">
+<meta name="twitter:description" content="See when your Android last restarted. Up time missing on Samsung, Xiaomi, OnePlus, Oppo or Pixel? Here is what to do, plus how to keep a reboot history.">
 <meta name="twitter:image" content="https://rebootmonitor.com/og/check-last-reboot-android.jpg">
 
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -44,7 +44,7 @@
       "@type": "TechArticle",
       "@id": "https://rebootmonitor.com/check-last-reboot-android.html#article",
       "headline": "How to Check When Your Android Phone Was Last Restarted",
-      "description": "Check when your Android last restarted and its uptime in seconds. Android forgets older restarts, so here is how to keep a full reboot history for free.",
+      "description": "See when your Android last restarted. Up time missing on Samsung, Xiaomi, OnePlus, Oppo or Pixel? Here is what to do, plus how to keep a reboot history.",
       "url": "https://rebootmonitor.com/check-last-reboot-android.html",
       "mainEntityOfPage": "https://rebootmonitor.com/check-last-reboot-android.html",
       "inLanguage": "en",
@@ -100,6 +100,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Sometimes. Some phones show an Up time value under Settings, About phone, Status information. Developers can also run adb shell uptime from a computer. Neither lists earlier restarts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is Up time missing on my Samsung, Xiaomi, OnePlus, Oppo, Realme, Motorola or Pixel phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many manufacturers hide or remove the Up time line in newer Android versions and in their own skins, so the option isn't there on every phone. Try the search box in Settings, run adb shell uptime from a computer, or install RebootMonitor, which shows the uptime and the date of the last restart on its dashboard."
           }
         },
         {
@@ -268,6 +276,19 @@ a{color:var(--green)}
 </section>
 </div>
 
+<section class="card prose" aria-labelledby="brands">
+  <h2 id="brands">Up time missing on your phone?</h2>
+  <p>If you can't find the Up time line, you are not doing anything wrong. Many manufacturers leave it out or move it between Android versions, so the option isn't there on every phone. People most often report this on:</p>
+  <ul class="chips"><li>Samsung Galaxy</li><li>Xiaomi, Redmi, Poco</li><li>OnePlus</li><li>Oppo and Realme</li><li>Motorola</li><li>Honor</li><li>Google Pixel</li></ul>
+  <p style="margin-top:18px">What you can do instead:</p>
+  <ul>
+    <li>Open <em>Settings</em> and search for <strong>status</strong> or <strong>up time</strong>. On many phones the entry is under <em>About phone</em>, sometimes one level deeper in <em>Status information</em> or <em>All specs</em>.</li>
+    <li>If it isn't listed, the phone doesn't offer it, and no setting will bring it back.</li>
+    <li>Use ADB (option 2 above) if you are comfortable with a computer.</li>
+    <li>Or install RebootMonitor (option 3). It works the same on every brand and also remembers earlier restarts.</li>
+  </ul>
+</section>
+
 <section class="card has-phones" aria-labelledby="app"><div class="has-phones-text"><h2 id="app">3. Let RebootMonitor record it automatically</h2>
   <p class="lead">Install the app once and the information is always one tap away.</p>
   <ol class="steps">
@@ -287,6 +308,7 @@ a{color:var(--green)}
 <section class="card faq" aria-labelledby="faq">
   <h2 id="faq">Frequently asked questions</h2>
   <details><summary>Can I see when my Android phone last restarted without an app?</summary><p>Sometimes. Some phones show an Up time value under Settings, About phone, Status information. Developers can also run <code>adb shell uptime</code> from a computer. Neither lists earlier restarts.</p></details>
+  <details><summary>Why is Up time missing on my Samsung, Xiaomi, OnePlus, Oppo, Realme, Motorola or Pixel phone?</summary><p>Many manufacturers hide or remove the Up time line in newer Android versions and in their own skins, so the option isn't there on every phone. Try the search box in Settings, run <code>adb shell uptime</code> from a computer, or install RebootMonitor, which shows the uptime and the date of the last restart on its dashboard.</p></details>
   <details><summary>What is Android uptime?</summary><p>Android uptime is how long a device has been running since its last restart. RebootMonitor shows it on the dashboard together with the date and time of the latest reboot.</p></details>
   <details><summary>Does putting the phone to sleep or turning off the screen count as a restart?</summary><p>No. A restart means the phone was switched off and started again, or was restarted from the power menu. Locking the screen or letting the phone sleep does not reset the uptime.</p></details>
   <details><summary>Does RebootMonitor need an internet connection?</summary><p>No. RebootMonitor works completely offline and stores your reboot history on the device.</p></details>
