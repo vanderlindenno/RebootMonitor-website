@@ -49,7 +49,7 @@
       "mainEntityOfPage": "https://rebootmonitor.com/intune-app-configuration.html",
       "inLanguage": "en",
       "datePublished": "2026-11-03",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-14",
       "author": {
         "@id": "https://rebootmonitor.com/#organization"
       },
@@ -127,6 +127,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Yes, on Android 13 and later. The simplest way is to add Post notifications under Permissions in the RebootMonitor app configuration policy and set it to Auto grant, which applies to this app only. Alternatively, set Default permission policy to Auto grant in a device restrictions profile, which applies to all apps in the work profile. Android then grants the notification permission the first time RebootMonitor asks for it, without a prompt. See the steps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should I exempt RebootMonitor from battery optimization on managed devices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android can restrict apps in the background to save battery, and some makers, Samsung in particular, do this strictly. RebootMonitor checks the device once a day in the background, so a restricted app can deliver its reminder days late. Most devices work fine on default settings, so test on a pilot group first. On Samsung fleets, and wherever you hide the settings button, you can exempt the app for all devices at once with the Samsung Knox Service Plugin (OEMConfig) in Intune, so users do not have to do anything."
           }
         }
       ]
@@ -265,7 +273,7 @@ a{color:var(--green)}
     <tr><td><strong>Reboot reminder</strong><br><code>reminder_enabled</code> &middot; true / false &middot; default true</td><td data-label="What it does">Turns the reminder on or off. Off means no notification, no badge and no pop-up; the status then still counts 7 days.</td><td data-label="License key"><span class="tag free">Not needed</span></td></tr>
     <tr><td><strong>Days until a reboot is recommended</strong><br><code>reminder_days</code> &middot; choice 3, 7 or 14 &middot; default 7</td><td data-label="What it does">How long a device may run before its status changes and the reminder appears. The status, the overview, the notification, the pop-up and the widget all follow this value.</td><td data-label="License key"><span class="tag free">Not needed</span></td></tr>
     <tr><td><strong>License key</strong><br><code>license_key</code> &middot; text</td><td data-label="What it does">Your organization's license key. It switches on the two hide settings below and shows your organization's name in the information screen, in place of the donation link. It is not needed for anything else.</td><td data-label="License key">&mdash;</td></tr>
-    <tr><td><strong>Hide settings</strong><br><code>hide_settings</code> &middot; true / false &middot; default false</td><td data-label="What it does">Removes the settings button in the app and on the homescreen widget, so users cannot open Settings. The battery optimization shortcut and the widget option are hidden with it.</td><td data-label="License key"><span class="tag lic">Needs a license key</span></td></tr>
+    <tr><td><strong>Hide settings</strong><br><code>hide_settings</code> &middot; true / false &middot; default false</td><td data-label="What it does">Removes the settings button in the app and on the homescreen widget, so users cannot open Settings. The battery optimization shortcut and the widget option are hidden with it, so <a href="#battery">manage battery optimization from the device side</a>.</td><td data-label="License key"><span class="tag lic">Needs a license key</span></td></tr>
     <tr><td><strong>Hide website button</strong><br><code>hide_website</code> &middot; true / false &middot; default false</td><td data-label="What it does">Removes the &ldquo;Visit website&rdquo; button from the information (i) screen. The (i) button itself stays.</td><td data-label="License key"><span class="tag lic">Needs a license key</span></td></tr>
     </tbody>
   </table></div>
@@ -315,6 +323,16 @@ a{color:var(--green)}
     <li><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><h3>Assign it</h3><p>Assign the profile to the same device group as the app, and test it on one device first.</p></li>
   </ol>
   <div class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Good to know.</strong> The permission is granted the first time the app asks for it, so open the app once after the profile arrives. A user who already refused notifications earlier is not overruled by this setting: reinstall the app or reset that device. With option 2, <em>Default permission policy</em> applies to all apps in the work profile, not only RebootMonitor. Before Android 13 notifications are on by default and nothing is needed.</p></div>
+
+  <h3 id="battery" style="margin:28px 0 8px">Keep reminders on time: battery optimization</h3>
+  <p style="max-width:70ch"><strong>Why this matters.</strong> To save battery, Android can restrict what an app may do in the background, and some makers, Samsung in particular, do this more strictly than stock Android. RebootMonitor checks the device's status once a day in the background. If a device restricts the app, that check and the reminder can arrive late, sometimes by days. A user on a private phone fixes this with the battery shortcut in Settings (the yellow &ldquo;Reminders may be delayed&rdquo; card). On a managed device that does not work well: nobody owns a shared device or kiosk and taps through settings, and with <em>Hide settings</em> the shortcut is not there at all. So you set it once for the whole fleet instead.</p>
+  <p style="max-width:70ch"><strong>You may not need it.</strong> Most devices deliver the reminder on default battery settings. Check on your pilot devices first. If the reminder arrives on time, there is nothing to do. It is mostly worth setting on Samsung fleets, and on any fleet where you hide the settings.</p>
+  <ol class="steps">
+    <li><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><h3>Add the Samsung Knox Service Plugin</h3><p>Add the <strong>Samsung Knox Service Plugin</strong> from managed Google Play to Intune and create an app configuration policy for it (<em>Apps › App configuration policies › Add › Managed devices</em>). This plugin is an OEMConfig app: it lets Intune set Samsung-specific device settings.</p></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h3>Exempt RebootMonitor</h3><p>In the plugin's settings, look for the battery optimization (app power management) options and exempt <code>app.rebootmonitor.mobile</code>. Setting names differ between plugin versions, so follow Samsung's documentation for the version you use.</p></li>
+    <li><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><h3>Assign and test</h3><p>Assign the policy to the same Samsung devices as the app and test on one device first. If the settings are visible, the yellow &ldquo;Reminders may be delayed&rdquo; card should be gone.</p></li>
+  </ol>
+  <div class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Other brands.</strong> Use the manufacturer's own OEMConfig app where it offers a battery optimization setting. Where there is none, users or an administrator have to allow it on the device, as described in <a href="fix-delayed-reminders.html">Reminders may be delayed? The fix</a>.</p></div>
 </section>
 
 <section class="card" aria-labelledby="licensekey">
@@ -326,7 +344,7 @@ a{color:var(--green)}
   </ul>
   <p style="margin:18px 0 6px"><strong>Price on request.</strong> The price depends on the number of devices. Use the contact form on the home page and tell us the name of your organization and roughly how many devices you manage. We reply with a quote, and send you the key to paste into the policy once the license is arranged.</p>
   <p style="margin:12px 0 0"><a class="btn" href="https://rebootmonitor.com/#contact">Request a quote</a></p>
-  <div class="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><p><strong>If you hide the settings, manage battery optimization from the device side.</strong> Users can no longer open the battery optimization shortcut from the app. On Samsung devices, deploy the <strong>Samsung Knox Service Plugin</strong> (OEMConfig) through Intune and use its battery optimization settings to exempt RebootMonitor (package <code>app.rebootmonitor.mobile</code>) across the whole fleet. For other brands, use the manufacturer's OEMConfig app where it offers such a setting. That way background reminders stay reliable without any action from the user.</p></div>
+  <div class="note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><p><strong>If you hide the settings, manage battery optimization from the device side.</strong> Users can no longer open the battery optimization shortcut. On Samsung devices use the Samsung Knox Service Plugin to exempt RebootMonitor for the whole fleet. <a href="#battery">See how and why.</a></p></div>
   <div class="note"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><p><strong>Try the policy on a pilot group first.</strong> Assign it to a few devices of each model before the whole fleet, and check that reminders and hidden buttons work as intended. See <a href="intune-shared-devices.html#pilot">Test first, then roll out</a>.</p></div>
 </section>
 
@@ -337,6 +355,7 @@ a{color:var(--green)}
   <details><summary>How do I get a license key, and what does it cost?</summary><p>Use the contact form on the home page and tell us the name of your organization and roughly how many devices you manage. The price depends on the number of devices and is given on request. The key is one-time, has no end date and is checked offline in the app, so no data is sent anywhere. Paste it into the License key setting of the app configuration policy.</p></details>
   <details><summary>Will my managed users see a &ldquo;Rate this app&rdquo; button?</summary><p>No. From version 1.30 the information screen has a &ldquo;Rate this app&rdquo; row that opens the Google Play page, but it is hidden automatically on managed apps. It disappears as soon as the app configuration policy contains at least one setting for RebootMonitor, for example the reminder days, and also when the app runs in a work profile. You do not need a license key or a separate setting. A fully managed device without any policy for RebootMonitor still shows the row, so add one setting to hide it. Nothing else changes: existing policies keep working as they are.</p></details>
   <details><summary>Can Intune allow notifications for RebootMonitor so users are not asked?</summary><p>Yes, on Android 13 and later. The simplest way is to add Post notifications under Permissions in the RebootMonitor app configuration policy and set it to Auto grant, which applies to this app only. Alternatively, set Default permission policy to Auto grant in a device restrictions profile, which applies to all apps in the work profile. Android then grants the notification permission the first time RebootMonitor asks for it, without a prompt. <a href="#notifications">See the steps.</a></p></details>
+  <details><summary>Why should I exempt RebootMonitor from battery optimization on managed devices?</summary><p>Android can restrict apps in the background to save battery, and some makers, Samsung in particular, do this strictly. RebootMonitor checks the device once a day in the background, so a restricted app can deliver its reminder days late. Most devices work fine on default settings, so test on a pilot group first. On Samsung fleets, and wherever you hide the settings button, you can exempt the app for all devices at once with the Samsung Knox Service Plugin (OEMConfig) in Intune, so users do not have to do anything. <a href="#battery">See the steps.</a></p></details>
 </section>
 
 <section class="card" aria-labelledby="related">
